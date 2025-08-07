@@ -1,0 +1,47 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Upload Lab Orders";
+}
+
+<h1>@ViewData["Title"]</h1>
+@{
+    // Read the flag into a local
+    var showAlert = ViewData["ShowNoFileAlert"] as bool? == true;
+}
+
+@if (showAlert)
+{
+    <script>
+        // Show alert once when the page loads
+        window.onload = function() {
+            alert('Please select at least one .txt file before submitting.');
+        };
+    </script>
+}
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Select Files:</label>
+        <input type="file"
+               name="Files"
+               multiple
+               accept=".txt"
+               class="form-control"
+               id="fileInput" />
+    </div>
+    <button type="submit" class="btn btn-primary">Process</button>
+</form>
+
+@if (Model.ProcessedFiles?.Any() == true)
+{
+    <h2 class="mt-4">Processed Files</h2>
+    <ul class="list-group">
+        @foreach (var f in Model.ProcessedFiles)
+        {
+            <li class="list-group-item">
+                <a target="_blank" href="~/outputs/@f">@f</a>
+            </li>
+        }
+    </ul>
+}
+
